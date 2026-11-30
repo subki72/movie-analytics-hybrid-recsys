@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "movie-analytics-hybrid-recsys"
+version = "1.0.0"
+description = "Movie analytics and hybrid recommendation engine combining TF-IDF and scikit-learn TruncatedSVD."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "pandas==2.2.3",
+    "numpy==1.26.4",
+    "scipy==1.14.1",
+    "scikit-learn==1.5.2",
+    "joblib==1.4.2",
+    "fastapi==0.115.6",
+    "uvicorn==0.34.0",
+    "pydantic==2.10.4",
+    "httpx==0.28.1",
+    "python-dotenv==1.0.1",
+]
+
+[project.optional-dependencies]
+ui = [
+    "streamlit==1.41.1",
+    "deep-translator==1.11.4",
+    "matplotlib==3.9.2",
+    "seaborn==0.13.2",
+]
+dev = [
+    "pytest==8.3.4",
+    "pytest-cov==6.0.0",
+    "ruff==0.8.4",
+    "flake8==7.1.1",
+    "mypy==1.14.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["*.ipynb", ".venv", "venv", "Data", "Models"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+ignore_missing_imports = true
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
