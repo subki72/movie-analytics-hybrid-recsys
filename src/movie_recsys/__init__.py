@@ -10,10 +10,14 @@ from movie_recsys.data import (
     load_catalog,
     prepare_movie_features,
 )
+from movie_recsys.recommender import HybridMetrics, HybridRecommendationEngine, RecommendationItemData
 
 __version__ = "1.0.0"
 
 __all__ = [
+    "HybridMetrics",
+    "HybridRecommendationEngine",
+    "RecommendationItemData",
     "RecsysSettings",
     "__version__",
     "clean_genre_format",
