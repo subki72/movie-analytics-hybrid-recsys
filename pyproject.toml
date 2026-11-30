@@ -31,7 +31,7 @@ ui = [
 ]
 dev = [
     "pytest==8.3.4",
-    "pytest-cov==6.0.0",
+    "pytest-cov==6.3.0",
     "ruff==0.8.4",
     "flake8==7.1.1",
     "mypy==1.14.1",
